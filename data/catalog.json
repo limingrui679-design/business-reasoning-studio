@@ -1,0 +1,21 @@
+{
+  "carriers": [
+    "AA",
+    "AS",
+    "B6",
+    "DL",
+    "F9",
+    "UA",
+    "WN"
+  ],
+  "minimum_completed_per_cell": 150,
+  "pair_comparisons": 12741,
+  "outcomes": {
+    "preserved": 11581,
+    "reversed": 1160
+  },
+  "chosen_examples": {
+    "east": "reversed",
+    "west": "preserved"
+  }
+}

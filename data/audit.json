@@ -1,0 +1,41 @@
+{
+  "source_rows": {
+    "scheduled": 615497,
+    "on_time": 528171,
+    "late": 80343,
+    "cancelled": 6284,
+    "diverted": 699,
+    "unknown": 0
+  },
+  "airport_carrier_cells": 1557,
+  "training_applicants": 4526,
+  "transfer": {
+    "east": {
+      "completed": 15931,
+      "raw_pct": [
+        82.6002,
+        86.238
+      ],
+      "common_mix_pct": [
+        85.8657,
+        81.1142
+      ],
+      "crude_gap_points": -3.6378,
+      "common_mix_gap_points": 4.7515
+    },
+    "west": {
+      "completed": 15532,
+      "raw_pct": [
+        87.3083,
+        90.8602
+      ],
+      "common_mix_pct": [
+        87.3859,
+        90.844
+      ],
+      "crude_gap_points": -3.5519,
+      "common_mix_gap_points": -3.4581
+    }
+  },
+  "absolute_difference_in_observed_gaps_pp": 0.0859
+}
