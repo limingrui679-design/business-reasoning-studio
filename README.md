@@ -1,6 +1,6 @@
 # Business Reasoning Studio
 
-[Open the interactive exercise](https://limingrui679-design.github.io/business-reasoning-studio/) · [Instructor guide](docs/guide.html) · [Pilot and scoring protocol](PILOT.md)
+[Open the interactive exercise](https://limingrui679-design.github.io/business-reasoning-studio/) · [Instructor guide](docs/guide.html) · [Case comparison](https://limingrui679-design.github.io/business-reasoning-studio/evidence/) · [Pilot and scoring protocol](PILOT.md)
 
 An operations analyst comparing suppliers can reach a different conclusion once the suppliers face the same mix of work. This English-language lesson lets learners investigate that problem for themselves. First they interpret historical graduate admissions. Then two airline comparisons test whether they can carry the idea into another setting when the hints are removed.
 
