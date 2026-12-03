@@ -17,6 +17,22 @@
 python -m tools.pilot /path/to/voluntary/attempt-*.json --blind-sheet /path/to/private/reading.csv
 ```
 
-Give two readers independent copies of the blinded sheet. Resolve criterion-level disagreements after recording both first judgements. Report the numerator and denominator for agreement and the distribution of missing responses. The summary reports the available completion count and mean numerical score by condition and mode. For a comparative study, prespecify the timed-arm difference, uncertainty interval, handling of incomplete cases and sample size before recruitment. Scores among volunteer completers alone are descriptive.
+Give two readers independent copies of the blinded sheet. Each enters 0, 1, or a blank for each criterion on every available explanation. Keep both original ratings before discussing disagreements. The first command above describes the returned records and supports both timed and self-paced sessions.
+
+## Compare the two timed activities
+
+Before enrolment, choose a closing date or a recruitment target and record it. Register volunteers before they see their assigned activity. Use one timed attempt per learner. At the **initial judgement** screen, have each consenting participant choose **Save a copy of my answers** once, before answering. Keep these initial files in a private assignments folder, including starters who later leave. At the end, collect the voluntary full or partial exports in a different private outcomes folder. Give each export its own filename if the operating system prompts about a duplicate. The same attempt ID links snapshots. Closing the roster before analysing outcomes preserves the denominator for the comparison.
+
+```sh
+python -m tools.study --assignments private-attempts/assignments --outcomes private-attempts/outcomes
+# After both readers have returned their independently scored sheets:
+python -m tools.study --assignments private-attempts/assignments --outcomes private-attempts/outcomes --readers private-attempts/reader1.csv private-attempts/reader2.csv
+```
+
+The primary comparison is the worked-example mean minus the counterexample mean on the eight-point transfer score, across all registered timed attempts. Each learner contributes one total across both cases. For every unobserved case the program allows zero to four points and retains points from submitted cases. It returns the smallest and largest between-arm difference compatible with the observed scores. These bounds quantify uncertainty from missing responses. With complete responses the bounds coincide at the observed difference.
+
+With both arms represented and every timed outcome observed, the report also tests the sharp null that the assignment leaves every learner's score unchanged. It conditions on the realized arm sizes and uses the absolute difference in mean scores. Up to 100,000 distinct allocations are enumerated, counting tied scores with their proper multiplicities. For larger samples, 9,999 random reallocations use a fixed seed and the plus-one correction. The p-value describes assignment uncertainty within the enrolled group. Recruitment and attendance determine which learners that group represents.
+
+For each written criterion the optional reader report gives the four possible pairs of ratings, the number of matched judgements, exact agreement and the number of missing pairs. A blank stays missing. An empty outcomes folder yields the full missing-score range if both arms were assigned. When only one activity was assigned the difference is undefined.
 
 No learner recruitment or learning-gain estimate is included in the release. Automated test responses exercise application behaviour.

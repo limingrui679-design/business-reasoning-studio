@@ -21,7 +21,8 @@ STAGES = ["diagnostic", "feedback", "transfer", "complete"]
 def answers(record):
     if (
         record["version"] != 1
-        or not record["id"]
+        or not isinstance(record["id"], str)
+        or not record["id"].strip()
         or record["arm"] not in ("worked", "counterexample")
         or type(record["timed"]) is not bool
     ):
@@ -44,6 +45,10 @@ def answers(record):
         raise ValueError("inconsistent completion")
     if record["stage"] in ("diagnostic", "feedback") and responses:
         raise ValueError("early transfer response")
+    if record["stage"] == "diagnostic" and (
+        record["diagnostic"] is not None or record["activeMs"] != 0
+    ):
+        raise ValueError("inconsistent initial export")
     if not math.isfinite(record["activeMs"]) or record["activeMs"] < 0:
         raise ValueError("invalid exposure")
     if record["timed"] and (
@@ -103,6 +108,8 @@ def answers(record):
             for name, v in zip(displayed, vals, strict=True)
         ]
         scores.append(sum(correct))
+    if record["stage"] == "complete" and record["finished"] != responses[-1]["at"]:
+        raise ValueError("completion timestamp disagrees with last response")
     return scores
 
 
@@ -156,13 +163,15 @@ def report(records):
     return summary
 
 
+def response_code(attempt_id, case_id):
+    return hashlib.sha256((attempt_id + "/" + case_id).encode()).hexdigest()[:16]
+
+
 def blinded(records, path):
     rows = []
     for r in records:
         for a in r["responses"]:
-            code = hashlib.sha256((r["id"] + "/" + a["caseId"]).encode()).hexdigest()[
-                :16
-            ]
+            code = response_code(r["id"], a["caseId"])
             rows.append([code, a["caseId"], a["reason"], "", ""])
     with path.open("w", newline="") as f:
         w = csv.writer(f)
