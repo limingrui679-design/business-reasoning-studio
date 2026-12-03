@@ -22,6 +22,12 @@ An operations analyst comparing suppliers can reach a different conclusion once 
 
 All 615,497 October 2024 U.S. reporting-carrier rows were accounted for, including 6,284 cancellations and 699 diversions. Among 12,741 eligible two-airline, two-origin comparisons across seven carriers with at least 150 completed flights in each cell, 1,160 reverse direction under a 50/50 origin standard. The selected pair differs by only 0.086 points in its initial gap. This selection makes the instructional contrast deliberate. The public evidence describes the tasks and the calculation; learning outcomes require volunteer responses. [Source definitions and reproduction](data/README.md) · [Exact arithmetic audit](data/audit.json) · [Comparison universe](data/catalog.json)
 
+## Where did the on-time gap come from?
+
+In the teaching guide, instructors can give both airlines the same airport mix and move the share from 0% to 100%. A symmetric decomposition splits the observed gap into within-airport performance and airport composition. Both components add back to the observed percentage-point difference.
+
+In 15,931 Charlotte and Orlando flights, American trailed Southwest by 3.64 points overall. Airport composition contributed −8.33 points and within-airport rates contributed +4.69. American led at every common mix, by 2.83–6.67 points. In the separate 15,532-flight western case the ranking held throughout. The interactive is on the instructor page, separate from timed student responses. [Open the teaching guide](https://limingrui679-design.github.io/business-reasoning-studio/guide.html#origin-mix) · [Two-case decomposition](comparisons/mix-decomposition.csv)
+
 ## Run or verify
 
 Serve the static lesson with `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000`. No account, API key, installation or server-side response collection is required for the hosted lesson.

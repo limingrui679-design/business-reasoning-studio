@@ -19,3 +19,11 @@ Install the reference environment with `python -m pip install -r comparisons/req
 Open the [instructor comparison](https://limingrui679-design.github.io/business-reasoning-studio/evidence/) after the unaided transfer task. Both models standardize to equal stratum weights.
 
 [Upstream project](https://github.com/statsmodels/statsmodels) · [Upstream source snapshot inspected](https://github.com/statsmodels/statsmodels/tree/c16ae948c5e9ba662471aee18ca12bc56a7c9280)
+
+### Where did the on-time gap come from?
+
+Rebuild the [published results](mix-decomposition.csv) from the repository root.
+
+```sh
+node comparisons/mix.mjs
+```
