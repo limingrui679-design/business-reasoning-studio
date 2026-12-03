@@ -1,0 +1,3 @@
+# Do the October examples transfer to later flight schedules?
+
+Keep the two airline pairs and four departure airports chosen in the October 2024 teaching exercise. Apply the same outcome (arrival less than 15 minutes late among completed, non-diverted flights with known outcomes), the same ordering of carriers and the same 50/50 origin mix to the next two calendar months in the 2024 archive. Report all four case-months, including ties and changes of direction. Retain cancelled, diverted and unknown counts separately. The comparison tests the portability of the teaching examples over time. Student learning requires separate learner observations.
