@@ -24,6 +24,8 @@ All 615,497 October 2024 U.S. reporting-carrier rows were accounted for, includi
 
 Instructors can compare the two feedback activities using a roster saved before the first response. The pilot analysis retains the points earned on unfinished attempts, calculates how much missing work could change the comparison, and checks agreement between two blinded readers. [Timed pilot analysis](PILOT.md#compare-the-two-timed-activities)
 
+Both October ranking patterns recurred on 58,153 eligible November and December flights at the same airports. The equal-mix lead for American over Southwest was 5.42 points in November and 2.51 in December. [Later-month results and source counts](comparisons/TRANSFER_MONTHS.md)
+
 ## Where did the on-time gap come from?
 
 In the teaching guide, instructors can give both airlines the same airport mix and move the share from 0% to 100%. A symmetric decomposition splits the observed gap into within-airport performance and airport composition. Both components add back to the observed percentage-point difference.

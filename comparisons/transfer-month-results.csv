@@ -1,0 +1,5 @@
+month,case,first_carrier,second_carrier,eligible_completed,crude_gap_pp,shared_gap_pp,ranking
+2024-11,east,AA,WN,15099,-3.20139,5.42447,reversed
+2024-11,west,UA,DL,14035,-3.12525,-3.38439,preserved
+2024-12,east,AA,WN,15484,-3.74227,2.50600,reversed
+2024-12,west,UA,DL,13535,-1.79708,-1.62564,preserved
