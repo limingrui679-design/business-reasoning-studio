@@ -1,5 +1,5 @@
 name: Reference comparison
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,6 @@ jobs:
           node --test tests/mix.test.js
           node comparisons/mix.mjs > "$RUNNER_TEMP/comparison.csv"
           diff -u comparisons/mix-decomposition.csv "$RUNNER_TEMP/comparison.csv"
+      - name: Retrieve the original UCI data and verify the banking case counts
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m comparisons.followup --fetch

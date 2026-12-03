@@ -596,6 +596,7 @@ function debrief() {
     '<h2>Review your explanation</h2><ul class="notes"><li><strong>Mechanism.</strong> Did you explain how unequal origin shares weight the two within-airport rates?</li>' +
     "<li><strong>Scope.</strong> Did you name something the table leaves open, such as route mix, cancellations or schedule differences, and connect it to the recommendation?</li></ul>" +
     "<p>Your written reasoning is available for a teacher to score separately. The timed and self-paced paths use the same scoring rules.</p>" +
+    '<p>For the optional follow-up, save your completed lesson file and <a href="followup.html">return for a new decision</a> two to seven days from now.</p>' +
     utility();
 }
 function render() {

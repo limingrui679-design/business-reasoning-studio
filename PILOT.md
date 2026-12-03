@@ -36,3 +36,18 @@ With both arms represented and every timed outcome observed, the report also tes
 For each written criterion the optional reader report gives the four possible pairs of ratings, the number of matched judgements, exact agreement and the number of missing pairs. A blank stays missing. An empty outcomes folder yields the full missing-score range if both arms were assigned. When only one activity was assigned the difference is undefined.
 
 No learner recruitment or learning-gain estimate is included in the release. Automated test responses exercise application behaviour.
+
+## Return two to seven days later
+
+Before recruitment, choose a closing date and the number of volunteers you can follow. Register only consenting participants, save the original timed assignment at the diagnostic screen, and invite the entire registered group to the same follow-up window. Close each person's window seven days after the original lesson ends. Plan for the last window to close before producing a final report.
+
+1. At the end of the first lesson, the learner downloads the completed lesson JSON. Ask them to keep a copy for their return visit. Store voluntarily returned original exports separately from original assignments.
+2. Between 48 and 168 hours later, the learner opens the [follow-up](https://limingrui679-design.github.io/business-reasoning-studio/followup.html) and selects their own completed lesson file. The browser reads it locally. Provide the follow-up link directly; reserve the instructor materials and key until the collection has closed.
+3. The learner works alone, can use a calculator and records whether they previously saw the case or used other help. At the end they may return the new file privately. Each consenting person has one original attempt and one follow-up. Copies with identical responses are deduplicated; the analyser reports conflicting exports for resolution.
+4. Run the command below on the original timed roster. The follow-up has four quantitative points (observed winner, target-mix winner, two percentages) and two separately hand-rated written criteria. The output reports response coverage, numbers of late and assisted/previously-seen returns and the range of possible four-point mean scores across everyone assigned. Late and assisted counts can overlap. Both endpoints of the 48–168-hour window count; timestamps come from the learner's device. Blinded scoring sheets contain eligible first answers and a pseudonymous code. Keep real files in private storage.
+
+```sh
+python -m tools.followup --assignments private-attempts/assignments --lessons private-attempts/outcomes --followups private-attempts/followups --blind-sheet private-attempts/followup-reader.csv
+```
+
+Give each reader a separate copy, use the [bank-case rubric](comparisons/bank-transfer/README.md), then rerun with `--readers private-attempts/reader1.csv private-attempts/reader2.csv` in place of `--blind-sheet`. The paired rating counts include missing judgements. The quantitative comparison is worked example minus counterexample. Only a complete independent return from everyone in both arms enables its randomization test. Original self-paced practice is separate. A delayed score describes performance on one new task after the lesson and debrief; measuring improvement against no instruction would require a suitable control group.

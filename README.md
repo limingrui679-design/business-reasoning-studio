@@ -32,9 +32,13 @@ In the teaching guide, instructors can give both airlines the same airport mix a
 
 In 15,931 Charlotte and Orlando flights, American trailed Southwest by 3.64 points overall. Airport composition contributed −8.33 points and within-airport rates contributed +4.69. American led at every common mix, by 2.83–6.67 points. In the separate 15,532-flight western case the ranking held throughout. The interactive is on the instructor page, separate from timed student responses. [Open the teaching guide](https://limingrui679-design.github.io/business-reasoning-studio/guide.html#origin-mix) · [Two-case decomposition](comparisons/mix-decomposition.csv)
 
+## A follow-up in another domain
+
+Between two and seven days after finishing the lesson, learners can return with their completed export to analyse a bank marketing campaign. The case changes the domain, denominator and target mix. It asks for a first independent decision before any answer key appears. The analysis links returns to the original timed roster and keeps non-returns visible. The new case is based on 41,188 published campaign records. These records supply the task data. Learner evidence comes from voluntary follow-up exports. [Open the follow-up](https://limingrui679-design.github.io/business-reasoning-studio/followup.html) · [Run a pilot](PILOT.md#return-two-to-seven-days-later) · [Source and scoring rubric](comparisons/bank-transfer/README.md)
+
 ## Run or verify
 
-Serve the static lesson with `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000`. No account, API key, installation or server-side response collection is required for the hosted lesson.
+For the verification scripts use Python 3.10 or later and Node 22 or 24. Serve the static lesson with `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000`. No account, API key, installation or server-side response collection is required for the hosted lesson.
 
 ```sh
 npm ci

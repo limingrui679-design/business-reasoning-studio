@@ -1,0 +1,17 @@
+{
+  "id": "bank-contact-v1",
+  "title": "Planning the next deposit campaign",
+  "prompt": "A Portuguese bank wants to compare subscription rates for the two contact types recorded in its past campaigns. For the next campaign, the planner assumes that 80 out of every 100 records will involve clients with no earlier campaign contact and 20 will involve clients contacted in an earlier campaign. What comparison would you report to the planner?",
+  "groupLabel": "Last contact type",
+  "stratumLabel": "Contact before the current campaign",
+  "outcomeLabel": "Subscribed to a term deposit",
+  "groups": ["Cellular", "Telephone"],
+  "strata": ["No earlier campaign contact", "Earlier campaign contact"],
+  "cells": [
+    [[2454, 20922], [1399, 5222]],
+    [[687, 14641], [100, 403]]
+  ],
+  "weights": [0.8, 0.2],
+  "sourceLabel": "UCI Bank Marketing · Moro, Rita and Cortez",
+  "sourceUrl": "https://doi.org/10.24432/C5K306"
+}

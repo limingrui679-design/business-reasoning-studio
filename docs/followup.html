@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <title>Follow-up exercise · Business Reasoning Studio</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to exercise</a>
+    <header>
+      <div class="head-inner">
+        <span class="brand">Business Reasoning Studio</span
+        ><span>Follow-up</span>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>One more decision</h1>
+      <section id="start">
+        <p>
+          Return two to seven days after finishing the first lesson. You'll make
+          one decision in a different setting. Have a calculator and your
+          completed lesson file ready. Keep names and contact information out of
+          your answer.
+        </p>
+        <p>
+          Your file stays in this browser. You can choose whether to give the
+          downloaded answer to your instructor.
+        </p>
+        <label for="file">Open your completed lesson file (.json)</label
+        ><input id="file" type="file" accept=".json,application/json" />
+        <p><a href="./">Go to the first lesson</a></p>
+      </section>
+      <p role="status" id="status"></p>
+      <section id="exercise" hidden>
+        <h2 id="case-title" tabindex="-1"></h2>
+        <p id="prompt"></p>
+        <table>
+          <caption id="caption"></caption>
+          <thead id="columns"></thead>
+          <tbody id="cells"></tbody>
+        </table>
+        <form id="form">
+          <div id="choices"></div>
+          <label for="reason"
+            >What would you tell the planner about the difference, and what else
+            would you need to know before taking action?</label
+          ><textarea id="reason" required maxlength="1500"></textarea>
+          <label for="conditions">How did you work on this case?</label
+          ><select id="conditions" required>
+            <option value="">Choose one</option>
+            <option value="independent">
+              First time seeing this case. I worked on my own, with a calculator
+              if needed.
+            </option>
+            <option value="assisted_or_seen">
+              I had seen this case or used other help.
+            </option>
+          </select>
+          <p>Your first recorded answer is final in this tab.</p>
+          <button>Record my answer</button>
+        </form>
+      </section>
+      <section id="end" hidden>
+        <h2 tabindex="-1" id="done-title">Your answer is ready</h2>
+        <p>Save a copy to keep it or return it privately to your instructor.</p>
+        <button type="button" id="download">
+          Download my follow-up answer
+        </button>
+        <p id="source"></p>
+      </section>
+    </main>
+    <script type="module" src="followup.js"></script>
+  </body>
+</html>

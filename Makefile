@@ -4,6 +4,7 @@ verify:
 	npm test
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
 	$(PYTHON) -m tools.audit
+	$(PYTHON) -m comparisons.followup
 	$(PYTHON) -m tools.catalog
 reproduce:
 	mkdir -p .cache
