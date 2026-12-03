@@ -22,6 +22,14 @@ SOURCES = {
         "a417136d6c1663736437dfeeacefa5b93b82e9db322c863c2f57b19bdd3f04fb",
     ),
 }
+for month, sha in {
+    "11": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a",
+    "12": "a324577aa76d1f0aa36239f8010b6b5270fea0ff5ac846177753b76a42c5d01c",
+}.items():
+    SOURCES[f"2024-{month}.zip"] = (
+        f"https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_{month}.zip",
+        sha,
+    )
 CASES = [
     (
         "east",
@@ -86,12 +94,21 @@ def projections(ucb, bts, out):
             for j, group in enumerate(["Men", "Women"]):
                 k = i * 4 + j * 2
                 w.writerow([dept, group, values[k], values[k + 1]])
+    cube = flight_counts(bts, "2024-10")
+    with (out / "flights.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(COLUMNS)
+        for (carrier, airport), counts in sorted(cube.items()):
+            w.writerow([carrier, airport, *(counts[k] for k in COLUMNS[2:])])
+
+
+def flight_counts(bts, month):
     cube = defaultdict(Counter)
     with zipfile.ZipFile(bts) as z:
         (member,) = [n for n in z.namelist() if n.endswith(".csv")]
         with z.open(member) as data:
             for row in csv.DictReader(io.TextIOWrapper(data, encoding="utf-8-sig")):
-                if not row["FlightDate"].startswith("2024-10-"):
+                if not row["FlightDate"].startswith(month + "-"):
                     raise ValueError("unexpected flight month")
                 c = cube[(row["Reporting_Airline"], row["Origin"])]
                 c["scheduled"] += 1
@@ -107,11 +124,7 @@ def projections(ucb, bts, out):
                 else:
                     status = "unknown"
                 c[status] += 1
-    with (out / "flights.csv").open("w", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(COLUMNS)
-        for (carrier, airport), counts in sorted(cube.items()):
-            w.writerow([carrier, airport, *(counts[k] for k in COLUMNS[2:])])
+    return cube
 
 
 def make_cases(source):

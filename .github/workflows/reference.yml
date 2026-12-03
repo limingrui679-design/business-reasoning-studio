@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Recompute the fixed October cases in both subsequent months
+        run: python -m comparisons.transfer_months
       - name: Let instructors decompose airline gaps and change the common airport mix
         run: |
           node --test tests/mix.test.js
