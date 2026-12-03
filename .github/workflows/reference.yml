@@ -16,3 +16,8 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Let instructors decompose airline gaps and change the common airport mix
+        run: |
+          node --test tests/mix.test.js
+          node comparisons/mix.mjs > "$RUNNER_TEMP/comparison.csv"
+          diff -u comparisons/mix-decomposition.csv "$RUNNER_TEMP/comparison.csv"
