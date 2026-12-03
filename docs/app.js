@@ -67,16 +67,71 @@ function save() {
 }
 function readStored() {
   try {
-    const old = JSON.parse(sessionStorage.getItem(slot) || "null");
-    if (
-      old?.version === VERSION &&
-      ["diagnostic", "feedback", "transfer", "complete"].includes(old.stage)
-    )
-      return old;
+    return sessionStorage.getItem(slot);
   } catch {
     storageOK = false;
   }
   return null;
+}
+
+function downloadCopy(text, filename) {
+  const blob = new Blob([text], { type: "application/json" });
+  const url = URL.createObjectURL(blob),
+    link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function resumeAttempt(raw) {
+  if (raw === null) {
+    render();
+    return;
+  }
+  try {
+    const saved = JSON.parse(raw);
+    if (
+      saved?.version !== VERSION ||
+      !["diagnostic", "feedback", "transfer", "complete"].includes(
+        saved.stage,
+      ) ||
+      !["worked", "counterexample"].includes(saved.arm) ||
+      typeof saved.id !== "string" ||
+      !saved.id ||
+      typeof saved.timed !== "boolean" ||
+      !Number.isFinite(saved.activeMs) ||
+      saved.activeMs < 0 ||
+      (saved.timed && saved.activeMs > EXPOSURE_MS) ||
+      !Array.isArray(saved.responses) ||
+      !Array.isArray(saved.order) ||
+      saved.order.length !== cases.transfer.length ||
+      !cases.transfer.every(
+        ({ id }) =>
+          saved.order.includes(id) && typeof saved.flipped?.[id] === "boolean",
+      ) ||
+      (saved.stage !== "diagnostic" && !saved.diagnostic) ||
+      (saved.stage === "complete") !==
+        (saved.responses.length === saved.order.length) ||
+      saved.responses.some((r, i) => r?.caseId !== saved.order[i])
+    )
+      throw new Error("Incomplete saved attempt");
+    state = saved;
+    render();
+  } catch {
+    state = null;
+    main.innerHTML =
+      "<h1>This saved attempt could not be reopened</h1>" +
+      "<p>You can download the original copy from this tab before starting again.</p>" +
+      buttons("Download saved copy", "recover-download") +
+      buttons("Clear saved copy and start over", "recover-clear", "secondary");
+    byId("recover-download").onclick = () =>
+      downloadCopy(raw, "reasoning-studio-recovery.json");
+    byId("recover-clear").onclick = () => {
+      save();
+      render();
+    };
+  }
 }
 function bars(names, values, label) {
   return (
@@ -161,15 +216,10 @@ function utility() {
 }
 function bindUtility() {
   byId("download").onclick = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob),
-      link = document.createElement("a");
-    link.href = url;
-    link.download = "reasoning-studio-" + state.id + ".json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadCopy(
+      JSON.stringify(state, null, 2),
+      "reasoning-studio-" + state.id + ".json",
+    );
   };
   byId("reset").onclick = () => {
     if (pendingReset) return;
@@ -579,8 +629,7 @@ try {
   const res = await fetch("./cases.json");
   if (!res.ok) throw new Error("data");
   cases = await res.json();
-  state = readStored();
-  render();
+  resumeAttempt(readStored());
 } catch {
   main.innerHTML =
     "<h1>Could not open the exercise</h1><p>Reload the page to fetch the case data.</p>";

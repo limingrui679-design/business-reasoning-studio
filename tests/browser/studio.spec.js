@@ -138,3 +138,43 @@ test("keyboard entry, reset confirmation and accessibility of home and teaching 
     page.getByRole("heading", { name: "How much does the mix matter?" }),
   ).toBeVisible();
 });
+
+test("keep an unreadable session until the learner saves or clears it", async ({
+  page,
+}) => {
+  for (const raw of [
+    '{"version":',
+    JSON.stringify({ version: 1, stage: "transfer" }),
+  ]) {
+    await page.goto("./");
+    await page.evaluate(
+      (text) => sessionStorage.setItem("reasoning-studio-attempt-v1", text),
+      raw,
+    );
+    await page.reload();
+    await expect(
+      page.getByRole("heading", {
+        name: "This saved attempt could not be reopened",
+      }),
+    ).toBeVisible();
+    const downloading = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download saved copy" }).click();
+    expect(readFileSync(await (await downloading).path(), "utf8")).toBe(raw);
+    expect(
+      await page.evaluate(() =>
+        sessionStorage.getItem("reasoning-studio-attempt-v1"),
+      ),
+    ).toBe(raw);
+    await page
+      .getByRole("button", { name: "Clear saved copy and start over" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "How much does the mix matter?" }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        sessionStorage.getItem("reasoning-studio-attempt-v1"),
+      ),
+    ).toBeNull();
+  }
+});
