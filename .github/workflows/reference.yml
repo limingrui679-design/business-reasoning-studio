@@ -32,3 +32,7 @@ jobs:
           python -m comparisons.mix_tolerance > "$RUNNER_TEMP/mix-tolerance.csv"
           diff -u comparisons/mix-tolerance.csv "$RUNNER_TEMP/mix-tolerance.csv"
           cmp comparisons/mix-tolerance.csv docs/evidence/mix-tolerance.csv
+      - name: Rebuild the public decision comparison
+        run: |
+          python -m comparisons.outcome_fragility > "$RUNNER_TEMP/decision-audit.csv"
+          diff -u docs/evidence/decision-audit.csv "$RUNNER_TEMP/decision-audit.csv"

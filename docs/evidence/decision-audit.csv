@@ -1,0 +1,9 @@
+scenario,gap_pp,completed,min_changes,changes_per_1000,first_change
+2024-10 / AA vs WN,4.7515,15931,29,1.8204,WN at CLT: late to on-time
+2024-10 / UA vs DL,-3.4581,15532,76,4.8931,DL at ORD: on-time to late
+2024-11 / AA vs WN,5.4245,15099,30,1.9869,WN at CLT: late to on-time
+2024-11 / UA vs DL,-3.3844,14035,67,4.7738,DL at ORD: on-time to late
+2024-12 / AA vs WN,2.5060,15484,14,0.9042,WN at CLT: late to on-time
+2024-12 / UA vs DL,-1.6256,13535,28,2.0687,DL at ORD: on-time to late
+2025-01 / AA vs WN,2.6499,14698,12,0.8164,WN at CLT: late to on-time
+2025-01 / UA vs DL,1.2421,12359,16,1.2946,DL at ORD: late to on-time

@@ -14,6 +14,10 @@ Let each airline deviate independently from that 50/50 target. At ±25 points, t
 
 [36 sharp bounds](comparisons/mix-tolerance.csv) · [Source counts and definitions](data/README.md) · [Pilot design](PILOT.md) · [Full teaching and reproduction guide](HANDBOOK.md)
 
+## How many flight outcomes would change the ranking?
+
+In October the equal-origin AA–WN gap was +4.7515 points across 15,931 eligible flights. Changing 29 WN outcomes at Charlotte from late to on time would erase it. The UA–DL comparison required 76 changes. In January 2025 the same UA–DL comparison reversed direction. Across 12,359 eligible flights, its new +1.24-point lead could be erased by 16 outcome changes. [January source cells](comparisons/january-cells.csv). [Inspect the comparison](https://limingrui679-design.github.io/business-reasoning-studio/evidence/#decision-audit) · [Reproduce](comparisons/outcome_fragility.py)
+
 ## Run locally
 
 ```sh

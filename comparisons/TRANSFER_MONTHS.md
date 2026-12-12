@@ -21,3 +21,15 @@ python -m comparisons.transfer_months --raw .cache/flight-months --fetch
 ```
 
 [U.S. Bureau of Transportation Statistics, November archive](https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip) · [December archive](https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip)
+
+## January 2025 extension
+
+Apply the same four airport–carrier contrasts to the first subsequent reporting month. The [eight source cells](january-cells.csv) yield 14,698 eligible flights in the eastern comparison and 12,359 in the western comparison. The equal-origin United–Delta difference becomes +1.2421 points, reversing its October–December direction. Sixteen targeted label changes can erase that lead. The calculation keeps the original airport proportions fixed at 50/50.
+
+[Official January BTS archive](https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip) · [Checksum and extraction code](january_cells.py) · [All eight fragility results](../docs/evidence/decision-audit.csv)
+
+```sh
+python -m comparisons.january_cells path/to/january.zip > /tmp/january-cells.csv
+diff -u comparisons/january-cells.csv /tmp/january-cells.csv
+python -m comparisons.outcome_fragility
+```

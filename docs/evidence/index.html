@@ -12,7 +12,8 @@
       When does the airline ranking change? · Business Reasoning Studio
     </title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="decision-audit.css" />
+</head>
   <body>
     <header>
       <strong>Business Reasoning Studio</strong
@@ -25,7 +26,9 @@
         each deviate from a 50/50 schedule and see which on-time comparisons
         hold.
       </p>
-      <section class="board">
+      <nav class="audit-jump" aria-label="Choose a question"><a href="#existing-comparison">Compare the scenarios</a><a href="#decision-audit">Test the ranking against changed outcomes ↓</a></nav>
+<div id="existing-comparison"></div>
+<section class="board">
         <div class="controls">
           <label
             >Comparison month<select data-field="month">
@@ -72,12 +75,28 @@
           ><a href="previous/">Airline and banking case comparisons</a>
         </div>
       </section>
-    </main>
+    <section id="decision-audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">How many flight outcomes would change the ranking?</h2>
+      <p>Keep both airport weights at 50%, hold each carrier–airport denominator fixed, and find the fewest on-time/late outcome changes that would erase the observed lead. Each edit changes the standardized gap by one half divided by its group&#x27;s eligible flights. Taking the largest feasible effects first yields the exact minimum. The exercise measures sensitivity to a hypothetical edit. Compare the original October cases with the next three months, including the January reversal.</p>
+      <div class="audit-filters"><label>BTS month<select data-audit-filter></select></label><label>Airline comparison<select data-audit-filter></select></label></div>
+      <h3 data-audit-live aria-live="polite">2025-01 / UA vs DL</h3>
+      <p data-audit-interpretation></p>
+      <div class="audit-detail"><div data-audit-chart hidden></div><dl></dl></div>
+      <nav class="audit-links" aria-label="Evidence for this comparison">
+        <a href="https://github.com/limingrui679-design/business-reasoning-studio/blob/main/comparisons/january-cells.csv">January source counts</a>
+        <a href="decision-audit.csv">All 8 results (CSV)</a>
+        <a href="https://github.com/limingrui679-design/business-reasoning-studio/blob/main/comparisons/transfer-month-cells.csv">November and December source counts</a>
+        <a href="https://github.com/limingrui679-design/business-reasoning-studio/blob/main/comparisons/outcome_fragility.py">Reproduce the calculation</a>
+      </nav>
+      <script type="application/json">{"default": "2025-01 / UA vs DL", "bars": [], "record": ["gap_pp|Equal-origin gap (pp)", "completed|Eligible flights", "min_changes|Minimum outcome changes", "changes_per_1000|Changes per 1,000 eligible flights", "first_change|First edit in a minimum solution"]}</script>
+    </section>
+</main>
     <footer>
       <a href="https://github.com/limingrui679-design/business-reasoning-studio"
         >GitHub repository</a
       ><a href="../guide.html">Teaching guide</a>
     </footer>
     <script src="explorer.js" defer></script>
-  </body>
+  <script src="decision-audit.js" defer></script>
+</body>
 </html>
