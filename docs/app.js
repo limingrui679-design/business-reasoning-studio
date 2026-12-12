@@ -245,12 +245,20 @@ function bindUtility() {
 }
 function welcome() {
   const ys = rates(cases.training).byGroup.map((g) => g.crude);
+  const training = cases.training;
+  const counts = training.strata.map((dept, i) => [
+    dept,
+    training.cells.reduce((sum, group) => sum + group[i][1], 0),
+  ]);
+  const largest = Math.max(...counts.map(([, count]) => count));
+  const departmentChart = `<figure class="welcome-chart"><figcaption>Applications by department <span>Berkeley · 1973</span></figcaption><div>${counts.map(([dept, count]) => `<div class="dept-col"><span>${count.toLocaleString("en-US")}</span><i style="height:${Math.round((72 * count) / largest)}px"></i><b>${dept}</b></div>`).join("")}</div></figure>`;
   main.innerHTML =
     title(
       "",
       "How much does the mix matter?",
       "Two groups can face very different conditions. Work through a historical admissions comparison, then make two airline decisions on your own.",
     ) +
+    departmentChart +
     bars(
       ["Men", "Women"],
       ys,

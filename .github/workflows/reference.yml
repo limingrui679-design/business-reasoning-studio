@@ -26,3 +26,9 @@ jobs:
       - name: Retrieve the original UCI data and verify the banking case counts
         if: github.event_name == 'workflow_dispatch'
         run: python -m comparisons.followup --fetch
+      - name: Verify independently varying airport mixes
+        run: |
+          python -m unittest comparisons.test_mix_tolerance
+          python -m comparisons.mix_tolerance > "$RUNNER_TEMP/mix-tolerance.csv"
+          diff -u comparisons/mix-tolerance.csv "$RUNNER_TEMP/mix-tolerance.csv"
+          cmp comparisons/mix-tolerance.csv docs/evidence/mix-tolerance.csv

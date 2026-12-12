@@ -342,3 +342,52 @@ code {
     margin: 6px 0;
   }
 }
+
+.welcome-chart {
+  margin: 1.15rem 0;
+  padding: 14px 18px 10px;
+  background: #143d38;
+  color: #fbf7e7;
+  border-radius: 3px;
+  max-width: 610px;
+}
+.welcome-chart figcaption {
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.welcome-chart figcaption span {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #cee2cf;
+}
+.welcome-chart > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.dept-col {
+  align-self: end;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dept-col i {
+  background: #d6ce8b;
+  width: min(70%, 45px);
+  margin: 2px auto 0;
+}
+.dept-col span,
+.dept-col b {
+  font-size: 0.78rem;
+}
+.dept-col b {
+  font-weight: 500;
+  border-top: 1px solid #96b6a9;
+  width: 100%;
+}
