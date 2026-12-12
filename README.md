@@ -1,5 +1,18 @@
 # Business Reasoning Studio
 
+**[Live Demo · Learn](https://business-reasoning.limingrui2.chatgpt.site/#lesson)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/business-reasoning-studio/actions/workflows/product.yml)
+
+Make a prediction from headline rates, work through a counterexample and revise the comparison on two airline cases.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Business Reasoning Studio · Learn on desktop](product/screens/desktop.png)](https://business-reasoning.limingrui2.chatgpt.site/#lesson)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 Teach analysts to compare rates when groups face different conditions. The browser exercise starts with 4,526 applications to six Berkeley departments. Learners then defend two decisions using real U.S. airline records. Both initial responses are saved before the explanations are shown.
 
 [Start the exercise](https://limingrui679-design.github.io/business-reasoning-studio/) · [Teaching guide](https://limingrui679-design.github.io/business-reasoning-studio/guide.html) · [Instructor evidence explorer](https://limingrui679-design.github.io/business-reasoning-studio/evidence/)
