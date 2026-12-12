@@ -323,8 +323,17 @@ code {
   padding: 1px 4px;
 }
 @media (max-width: 520px) {
-  .head-topic {
-    display: none;
+  .head-inner {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  a.head-topic {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--teal);
+    font-weight: 650;
+    text-underline-offset: 3px;
   }
   .bar-row {
     grid-template-columns: 4rem 1fr 4rem;
