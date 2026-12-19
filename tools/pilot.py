@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 from datetime import datetime
 from pathlib import Path
 from statistics import mean
@@ -167,13 +168,18 @@ def response_code(attempt_id, case_id):
     return hashlib.sha256((attempt_id + "/" + case_id).encode()).hexdigest()[:16]
 
 
+def _private_file(path, flags):
+    return os.open(path, flags, 0o600)
+
+
 def blinded(records, path):
     rows = []
     for r in records:
         for a in r["responses"]:
             code = response_code(r["id"], a["caseId"])
             rows.append([code, a["caseId"], a["reason"], "", ""])
-    with path.open("w", newline="") as f:
+    # One exclusive create protects existing files and dangling links, even in a race.
+    with open(path, "x", encoding="utf-8", newline="", opener=_private_file) as f:
         w = csv.writer(f)
         w.writerow(
             [
@@ -191,15 +197,25 @@ def blinded(records, path):
             w.writerow(row)
 
 
+def export_blind_sheet(parser, records, path):
+    if path is None:
+        return
+    try:
+        blinded(records, path)
+    except FileExistsError:
+        parser.error("--blind-sheet requires an unused filename. Choose a new path.")
+    except OSError as error:
+        parser.error(f"Cannot write --blind-sheet ({error.strerror})")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", nargs="+", type=Path)
-    p.add_argument("--blind-sheet", type=Path)
+    p.add_argument("--blind-sheet", type=Path, help="create a new private CSV file")
     a = p.parse_args()
     records = read_attempts(a.files)
+    export_blind_sheet(p, records, a.blind_sheet)
     print(json.dumps(report(records), indent=2))
-    if a.blind_sheet:
-        blinded(records, a.blind_sheet)
 
 
 if __name__ == "__main__":

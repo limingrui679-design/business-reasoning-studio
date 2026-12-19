@@ -17,6 +17,8 @@
 python -m tools.pilot /path/to/voluntary/attempt-*.json --blind-sheet /path/to/private/reading.csv
 ```
 
+Choose a new filename in an existing private folder for each `--blind-sheet` export. Both the lesson and follow-up commands refuse an occupied path, including a symbolic link. If two exports request the same name, only one can create it. On POSIX systems, only the owner has read and write permissions by default.
+
 Give two readers independent copies of the blinded sheet. Each enters 0, 1, or a blank for each criterion on every available explanation. Keep both original ratings before discussing disagreements. The first command above describes the returned records and supports both timed and self-paced sessions.
 
 ## Compare the two timed activities

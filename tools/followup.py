@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean
 
 from tools.data import ROOT
-from tools.pilot import blinded, read_attempts
+from tools.pilot import export_blind_sheet, read_attempts
 from tools.study import ARMS, compare, enrolments, randomization_test, reader_agreement
 
 CASE = json.loads((ROOT / "docs/followup-case.json").read_text())
@@ -132,7 +132,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("assignments", "lessons", "followups"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--blind-sheet", type=Path)
+    parser.add_argument(
+        "--blind-sheet", type=Path, help="create a new private CSV file"
+    )
     parser.add_argument("--readers", type=Path, nargs=2)
     args = parser.parse_args()
     folders = (args.assignments, args.lessons, args.followups)
@@ -145,12 +147,9 @@ def main():
     lessons = read_attempts(sorted(args.lessons.glob("*.json")))
     returns = [json.loads(p.read_text()) for p in sorted(args.followups.glob("*.json"))]
     result, records = analyse(roster, lessons, returns)
-    if args.blind_sheet:
-        if args.blind_sheet.exists():
-            parser.error("Choose a new path to avoid overwriting a reader's sheet")
-        blinded(records, args.blind_sheet)
     if args.readers:
         result["reader_agreement"] = reader_agreement(records, args.readers)
+    export_blind_sheet(parser, records, args.blind_sheet)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
