@@ -6,6 +6,14 @@ Make a prediction from headline rates, work through a counterexample and revise 
 
 [![Learn · desktop screenshot](screens/desktop.png)](https://business-reasoning.limingrui2.chatgpt.site/#lesson)
 
+## [Will every course be covered at three new campuses?](https://business-reasoning.limingrui2.chatgpt.site/?view=campus&site=11&design=0&subset=0#campus)
+
+The original split covered a single campus 75% of the time. The rate dropped to 46.7% for all three. Select campus 11 and compare two calibration ranks to see how much the pooled figure can hide.
+
+[![Interactive comparison](screens/decision.png)](https://business-reasoning.limingrui2.chatgpt.site/?view=campus&site=11&design=0&subset=0#campus)
+
+[Method, source records and replication](decisions/README.md)
+
 ## Try it
 
 Commit to an initial explanation, complete both cases and check the revision feedback. In the eastern case the first carrier trails by 3.64 percentage points in the raw comparison and leads by 4.75 points after the two airports get equal weight. Use Teach to vary the target mix.

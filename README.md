@@ -19,6 +19,10 @@ Teach analysts to compare rates when groups face different conditions. The brows
 
 ![Ranges of airline gaps when each airline can depart from a common airport mix](docs/evidence/comparison.png)
 
+**[Explore the companion classroom study](https://business-reasoning.limingrui2.chatgpt.site/?view=campus&site=11&design=0&subset=0#campus)** · [Replication](product/decisions/README.md)
+
+A separate analysis of ManyClasses 1 lets instructors compare predictions for one, two or three campuses. Try the same question with campus 11 in the test group.
+
 ## How far can the mix move before the decision changes?
 
 The two October airline comparisons begin with almost identical observed gaps. Once both carriers face a 50/50 origin mix, American leads Southwest by 4.75 percentage points in Charlotte and Orlando. United trails Delta by 3.46 points in San Francisco and Chicago O’Hare.
